@@ -8,7 +8,7 @@ let package = Package(
         .executableTarget(name: "GitHubScore"),
         .executableTarget(name: "ProductsStore"),
         .executableTarget(name: "MoviesStore"),
-        .executableTarget(name: "PrimesNumbers"),
+        .target(name: "PrimesNumbers"),
         .testTarget(name: "PrimesNumbersTests", dependencies: ["PrimesNumbers"]),
     ]
 )
