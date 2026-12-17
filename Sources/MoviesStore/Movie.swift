@@ -6,27 +6,27 @@
 //
 
 class Movie {
-    static let childrens = 2
-    static let newRelease = 1
-    static let regular = 0
-
     private let title: String
-    private var priceCode: Int
+    private var price: Price
 
-    init(title: String, priceCode: Int) {
+    init(title: String, price: Price) {
         self.title = title
-        self.priceCode = priceCode
-    }
-
-    func getPriceCode() -> Int {
-        return priceCode
-    }
-
-    func setPriceCode(_ arg: Int) {
-        priceCode = arg
+        self.price = price
     }
 
     func getTitle() -> String {
         return title
+    }
+   
+    func setPrice(to newPrice: Price) {
+        price = newPrice
+    }
+    
+    func amount(forDays days: Int) -> Double {
+        return price.amount(forDays: days)
+    }
+
+    func points(forDays days: Int) -> Int {
+        return price.points(forDays: days)
     }
 }

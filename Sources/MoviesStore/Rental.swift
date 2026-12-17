@@ -21,4 +21,12 @@ class Rental {
     func getMovie() -> Movie {
         return movie
     }
+    
+    func amount() -> Double {
+        return movie.amount(forDays: daysRented)
+    }
+
+    func points() -> Int {
+        return movie.points(forDays: daysRented)
+    }
 }
