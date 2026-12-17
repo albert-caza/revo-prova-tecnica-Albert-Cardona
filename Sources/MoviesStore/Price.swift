@@ -48,3 +48,36 @@ struct ChildrensPrice: Price {
         return 1
     }
 }
+
+struct ClassicPrice: Price {
+    // 2.0 els 3 primers dies, 1.0 per cada dia extra
+    func amount(forDays days: Int) -> Double {
+        return 2.0 + Double(max(0, days - 3)) * 1.0
+    }
+
+    func points(forDays days: Int) -> Int {
+        return 1
+    }
+}
+
+struct DocumentaryPrice: Price {
+    // 1.0 per dia
+    func amount(forDays days: Int) -> Double {
+        return Double(days) * 1.0
+    }
+
+    func points(forDays days: Int) -> Int {
+        return 1
+    }
+}
+
+struct PremiumPrice: Price {
+    // 5.0 fixos, i 3 punts per lloguer
+    func amount(forDays days: Int) -> Double {
+        return 5.0
+    }
+
+    func points(forDays days: Int) -> Int {
+        return 3
+    }
+}

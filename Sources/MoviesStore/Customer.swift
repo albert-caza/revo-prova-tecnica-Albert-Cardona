@@ -21,24 +21,20 @@ class Customer {
         return name
     }
 
-    func statement() -> String {
-        var totalAmount = 0.0
-        var totalPoints = 0
-        var result = "Rental Record for \(getName())\n"
+    func statement(formatter: StatementFormatter = TextStatementFormatter()) -> String {
+        formatter.format(statementData())
+    }
 
-        for each in rentals {
-            let thisAmount = each.amount()
-            totalPoints += each.points()
-
-            // show figures for this rental
-            result += "\t\(each.getMovie().getTitle())\t\(thisAmount)\n"
-            totalAmount += thisAmount
+    private func statementData() -> StatementData {
+        let lines = rentals.map {
+            StatementLine(title: $0.getMovie().getTitle(), amount: $0.amount())
         }
 
-        // add footer lines
-        result += "Amount owed is \(totalAmount)\n"
-        result += "You earned \(totalPoints) frequent renter points"
-
-        return result
+        return StatementData(
+            customerName: name,
+            lines: lines,
+            totalAmount: lines.map(\.amount).reduce(0, +),
+            frequentRenterPoints: rentals.map { $0.points() }.reduce(0, +)
+        )
     }
 }
